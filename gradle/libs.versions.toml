@@ -1,7 +1,7 @@
 [versions]
 androidGradlePlugin = "9.5.3"
 kotlin = "2.4.21"
-dagger = "2.60.1"
+dagger = "2.61"
 androidxComposeBom = "2026.09.00"
 hiltAndroidX = "1.4.0"
 screenshot = "0.0.1-alpha16"

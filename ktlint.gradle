@@ -3,15 +3,19 @@ repositories {
 }
 
 configurations {
-    ktlint
+    ktlint {
+        canBeConsumed = false
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+            attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category, Category.LIBRARY))
+            attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.EXTERNAL))
+            attribute(TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE, objects.named(TargetJvmEnvironment, TargetJvmEnvironment.STANDARD_JVM))
+        }
+    }
 }
 
 dependencies {
-    ktlint(libs.ktlint.cli) {
-        attributes {
-            attribute(Bundling.BUNDLING_ATTRIBUTE, getObjects().named(Bundling, Bundling.EXTERNAL))
-        }
-    }
+    ktlint libs.ktlint.cli
     ktlint libs.ktlint.compose
 }
 
@@ -19,7 +23,7 @@ tasks.register("ktlint", JavaExec) {
     group = "verification"
     description = "Check Kotlin code style."
     classpath = configurations.ktlint
-    mainClass = "com.pinterest.ktlint.Main"
+    mainClass = "io.github.ktlint.core.Main"
     args "src/**/*.kt", "**.kts", "!**/build/**"
 }
 
@@ -27,7 +31,7 @@ tasks.register("ktlintFormat", JavaExec) {
     group = "formatting"
     description = "Fix Kotlin code style deviations."
     classpath = configurations.ktlint
-    mainClass = "com.pinterest.ktlint.Main"
+    mainClass = "io.github.ktlint.core.Main"
     jvmArgs "--add-opens=java.base/java.lang=ALL-UNNAMED"
     args "-F", "src/**/*.kt", "**.kts", "!**/build/**"
 }

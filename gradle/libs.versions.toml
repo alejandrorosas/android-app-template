@@ -7,7 +7,7 @@ hiltAndroidX = "1.4.0"
 screenshot = "0.0.1-alpha16"
 
 [libraries]
-ktlint-cli = { group = "com.pinterest.ktlint", name = "ktlint-cli", version = "1.8.0" }
+ktlint-cli = { group = "io.github.ktlint.core", name = "ktlint-cli", version = "2.0.0" }
 ktlint-compose = { group = "io.nlopez.compose.rules", name = "ktlint", version = "0.7.0" }
 
 kotlin = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }

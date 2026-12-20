@@ -118,11 +118,11 @@ jobs:
 
       - name: Screenshot tests
         id: screenshot-tests
-        run: ./gradlew validateScreenshotTest
+        run: ./gradlew testDebugScreenshotTestDefaultTestSuite
 
       - name: Update screenshots if needed
         if: ${{ failure() && steps.screenshot-tests.outcome == 'failure' && github.event_name == 'pull_request' }}
-        run: ./gradlew updateScreenshotTest
+        run: ./gradlew updateDebugScreenshotTestDefaultTestSuite
 
       - name: Update screenshots
         if: ${{ failure() && steps.screenshot-tests.outcome == 'failure' && github.event_name == 'pull_request' }}

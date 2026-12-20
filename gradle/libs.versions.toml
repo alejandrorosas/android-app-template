@@ -4,7 +4,7 @@ kotlin = "2.4.21"
 dagger = "2.61"
 androidxComposeBom = "2026.12.00"
 hiltAndroidX = "1.4.0"
-screenshot = "0.0.1-alpha16"
+screenshot = "0.0.1-alpha18"
 
 [libraries]
 ktlint-cli = { group = "com.pinterest.ktlint", name = "ktlint-cli", version = "1.8.0" }
@@ -48,5 +48,4 @@ android-application = { id = "com.android.application", version.ref = "androidGr
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
 kotlin-gradle = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-compose-screenshot = { id = "com.android.compose.screenshot", version.ref = "screenshot"}
 dagger-hilt = { id = "com.google.dagger.hilt.android", version.ref = "dagger" }
